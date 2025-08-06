@@ -10,7 +10,7 @@ class WC_Other_Payment_Gateway extends WC_Payment_Gateway{
 	public function __construct(){
 		$this->id = 'other_payment';
 		$this->method_title = __('Custom Payment','woocommerce-other-payment-gateway');
-		$this->icon = apply_filters( 'woocommerce_noob_icon', plugins_url('/assets/icon.png', __FILE__ ) );
+		$this->icon = apply_filters( 'woocommerce-other-payment-gateway', plugins_url('/assets/icon.png', __FILE__ ) );
 		$this->title = __('Custom Payment','woocommerce-other-payment-gateway');
 		$this->has_fields = true;
 		$this->init_form_fields();
