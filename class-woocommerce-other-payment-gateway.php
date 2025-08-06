@@ -107,7 +107,7 @@ class WC_Other_Payment_Gateway extends WC_Payment_Gateway{
 	    $textbox_value = (isset($_POST['other_payment-admin-note']))? trim($_POST['other_payment-admin-note']): '';
 
 		if ($textbox_value === '') {
-			wc_add_notice( __('Update Transection or Refernce ID','woocommerce-custom-payment-gateway'), 'error');
+			wc_add_notice( __('Update Transection or Reference ID','woocommerce-custom-payment-gateway'), 'error');
 			return false;
         }
 
@@ -137,8 +137,7 @@ class WC_Other_Payment_Gateway extends WC_Payment_Gateway{
 	    ?>
 		<fieldset>
 			<p class="form-row form-row-wide">
-				<label for="<?php echo $this->id; ?>-admin-note"><?php echo ($this->description); ?> <?php if($this->text_box_required === 'yes'): ?> <span class="required">*</span> <?php endif; ?></label>
-				
+				<label for="<?php echo $this->id; ?>-admin-note"><?php echo ($this->description); ?> <?php if($this->text_box_required === 'yes'): ?> <span class="required"></span> <?php endif; ?></label>
 				<?php
 				if ($this->hide_text_box !== 'yes') {
 					$order_total = ( is_object( WC()->cart ) && method_exists( WC()->cart, 'get_total' ) ) ? WC()->cart->get_total('edit') : '';
@@ -204,8 +203,9 @@ class WC_Other_Payment_Gateway extends WC_Payment_Gateway{
 				<?php if($this->hide_text_box !== 'yes'){ ?>
 					<br>
 					<label for="<?php echo $this->id; ?>-admin-note">
-						<strong><?php _e('Transaction or Refernce ID', 'woocommerce-other-payment-gateway'); ?></strong>
-						<span class="required" style="color: #d00;">*</span>
+						<strong><?php _e('Transaction or Reference ID', 'woocommerce-other-payment-gateway'); ?></strong>
+						<!-- <span class="required" style="color: #d00;">*</span> -->
+						<?php if($this->text_box_required === 'yes'): ?> <span class="required" style="color: #d00;">*</span> <?php endif; ?>
 					</label>
 					<input id="<?php echo $this->id; ?>-admin-note" class="input-text" type="text" name="<?php echo $this->id; ?>-admin-note" />
                 <?php } ?>
